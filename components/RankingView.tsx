@@ -76,8 +76,10 @@ export default function RankingView({
   const cats = useMemo(() => {
     const n = new Map<string, number>();
     for (const s of stores) if (s.cat) n.set(s.cat, (n.get(s.cat) ?? 0) + 1);
-    return [...n.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
-  }, [stores]);
+    const list = [...n.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
+    // 카페는 식사 목록에서 빠져 있어서 따로 맨 앞에 (고르면 잇플에 업종 '카페'로 따로 물어봄 · 실제 데이터일 때만)
+    return live && placeQuery ? ['카페', ...list.filter((c) => c !== '카페')] : list;
+  }, [stores, live, placeQuery]);
 
   // 업종을 고르면 그 업종만의 순위를 따로 받아옴 (동네 전체 상위 100곳 안엔 한 업종이 몇 곳뿐이라)
   // 한 번 받은 업종은 기억해 두고, 받는 동안·실패하면 동네 전체 목록에서 그 업종만 거른 걸 보여 줌
@@ -198,7 +200,9 @@ export default function RankingView({
       <div aria-busy={catLoading} className={`flex flex-col gap-2.5 transition-opacity md:grid md:grid-cols-2 md:gap-3 lg:flex ${catLoading ? 'opacity-50' : ''}`}>
         {shown.length === 0 && (
           <p className={`rounded-2xl bg-fill py-8 text-center md:col-span-2 ${t.desc}`}>
-            {closed.length ? (
+            {catLoading ? (
+              `${f.cat} 순위를 불러오는 중이에요`
+            ) : closed.length ? (
               '지금 문 연 곳이 없어요'
             ) : allBusyNow ? (
               <>

@@ -5,7 +5,7 @@ import type { Mode } from '@/types/group';
 import { timeBucket, toMinutes } from './time';
 import { buildTags, isAllDay, likelyOpenAt, UNSURE_CLOSE, UNSURE_OPEN } from './view';
 
-// 한 끼 서비스라 식사가 아닌 업종은 뺌
+// 한 끼 서비스라 식사가 아닌 업종은 뺌 (순위 화면 업종 필터에서 '카페'처럼 직접 고른 경우만 예외 · rankForMode)
 const NOT_MEAL = /카페|커피|디저트|베이커리|제과|빵|아이스크림|빙수|음료|주스|차 ?전문|떡집|편의점|도넛|와플|케이크|마카롱/;
 
 // 회식·모임: 여럿이 앉아 오래 먹는 업종은 앞으로, 혼자 빨리 먹는 업종은 뺌 (업종 이름만으로 판단)
@@ -137,8 +137,9 @@ export function ruleReason(it: EatplItem, o: { mode: Mode; at?: number; day?: st
 
 /* ---------- 순위 화면용: 응답 하나로 상황 4개 목록 ---------- */
 
-export function rankForMode(items: EatplItem[], mode: Mode, o: { at?: number; day?: string; limit?: number; now?: boolean } = {}): EatplItem[] {
-  const base = items.filter((it) => !NOT_MEAL.test(it.merTpbuzNm ?? ''));
+// genre: 순위 화면에서 고른 업종. 잇플이 이미 그 업종만 돌려주므로 카페처럼 식사가 아닌 업종도 빼지 않음
+export function rankForMode(items: EatplItem[], mode: Mode, o: { at?: number; day?: string; limit?: number; now?: boolean; genre?: string } = {}): EatplItem[] {
+  const base = o.genre ? items : items.filter((it) => !NOT_MEAL.test(it.merTpbuzNm ?? ''));
   const sorted = [...base].sort((a, b) => {
     const boost = (it: EatplItem) =>
       // 회식·모임: 회식 업종 > 잇플 회식 적합 > 그 밖 > 버거·김밥 같은 곳
