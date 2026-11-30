@@ -6,7 +6,7 @@ import { connection } from 'next/server';
 import RankingView from '@/components/RankingView';
 import SourceNote from '@/components/SourceNote';
 import JsonLd from '@/components/JsonLd';
-import { breadcrumbLd, itemListLd, kstDate } from '@/lib/seo';
+import { OG_BASE, breadcrumbLd, itemListLd, kstDate } from '@/lib/seo';
 import { Page as Shell } from '@/components/ui';
 import { MODES, isMode } from '@/lib/modes';
 import { getStoresByMode, nearbyStations } from '@/lib/stores';
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: P }): Promise<Metad
   const title = `${name} 근처 ${MODES[mode].label} 결제 순위`;
   const description = `${name} 근처 ${MODES[mode].label}, 리뷰 말고 최근 1개월 BC카드 결제 기준 순위예요.`;
   const url = `/r/${encodeURIComponent(name)}/${mode}`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
+  return { title, description, alternates: { canonical: url }, openGraph: { ...OG_BASE, title, description, url } };
 }
 
 async function Content({ params }: { params: P }) {

@@ -6,6 +6,13 @@ export const hasSite = () => /^https?:\/\/[^/]+/.test(SITE);
 // 절대 주소 (사이트 주소가 없으면 상대 주소)
 export const abs = (path: string) => (hasSite() ? `${SITE}${path}` : path);
 
+// 공유 미리보기 공통값. 페이지가 openGraph 를 직접 정하면 루트의 opengraph-image.png 가 빠지므로 각 페이지에서 펼쳐 씀
+export const OG_BASE = {
+  siteName: '밥콕',
+  locale: 'ko_KR',
+  images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: '밥콕 - 결제로 고른 한 끼' }],
+};
+
 // 한국 날짜 "2026-11-24"
 export function kstDate(d = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);

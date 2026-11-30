@@ -11,7 +11,7 @@ import { BrandHeader, Page as Shell, PageTitle, Section, btn, t } from '@/compon
 import { dbConfigured } from '@/lib/db';
 import { getPublicResult, type PublicResult } from '@/lib/groups';
 import { MODES } from '@/lib/modes';
-import { abs, breadcrumbLd, faqLd, josa, koDate, restaurantLd } from '@/lib/seo';
+import { OG_BASE, abs, breadcrumbLd, faqLd, josa, koDate, restaurantLd } from '@/lib/seo';
 
 type P = PageProps<'/s/[id]'>['params'];
 
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: P }): Promise<Metad
   if (!r) return { title: '모임 결과', robots: { index: false } };
   const title = headline(r);
   const description = summary(r);
-  return { title, description, alternates: { canonical: `/s/${r.id}` }, openGraph: { title, description, type: 'article', url: `/s/${r.id}` } };
+  return { title, description, alternates: { canonical: `/s/${r.id}` }, openGraph: { ...OG_BASE, title, description, type: 'article', url: `/s/${r.id}` } };
 }
 
 async function Content({ params }: { params: P }) {

@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   description: "BC카드 eat.pl 잇플 결제 데이터로 지금 갈 만한 곳을 찾고, 친구들과 같이 정해요.",
   // 아이폰 '홈 화면에 추가' 시 주소창 없이 열리고, 아이콘 아래 이름은 밥콕 (manifest 는 app/manifest.ts)
   appleWebApp: { capable: true, title: SERVICE_NAME, statusBarStyle: "default" },
+  // 공유 미리보기 이미지는 app/opengraph-image.png·twitter-image.png (파일 방식이라 하위 페이지가 openGraph 를 덮어써도 이미지는 유지)
+  openGraph: { type: "website", siteName: SERVICE_NAME, locale: "ko_KR" },
+  twitter: { card: "summary_large_image" },
 };
 
 // GA4 측정 ID (G-XXXX). 형식이 맞을 때만 태그를 넣음

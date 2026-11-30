@@ -13,6 +13,7 @@ import { GUIDES, applyGuideFilter, guideBySlug, type Guide } from '@/lib/guides'
 import { MODES } from '@/lib/modes';
 import { getStoresByMode } from '@/lib/stores';
 import type { StoreView } from '@/lib/view';
+import { OG_BASE } from '@/lib/seo';
 import { breadcrumbLd, faqLd, itemListLd, josa, kstDate, koDate, type QA } from '@/lib/seo';
 
 type P = PageProps<'/guide/[slug]'>['params'];
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: P }): Promise<Metad
     title: g.title,
     description: g.desc,
     alternates: { canonical: `/guide/${g.slug}` },
-    openGraph: { title: g.title, description: g.desc, type: 'article', url: `/guide/${g.slug}` },
+    openGraph: { ...OG_BASE, title: g.title, description: g.desc, type: 'article', url: `/guide/${g.slug}` },
   };
 }
 
